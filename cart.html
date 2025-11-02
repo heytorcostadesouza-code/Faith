@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho - Faith Wear</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<audio id="musica" src="music/music.mp3.mp3" autoplay loop></audio>
+
+<header class="header">
+<div class="logo-container">
+<img src="imagens/logo-faith.jpg.jpg" alt="Faith Logo" class="logo">
+<h1></h1>
+</div>
+<nav>
+<ul>
+<li><a href="index.html#inicio">Início</a></li>
+<li><a href="index.html#sobre">Sobre</a></li>
+<li><a href="index.html#loja">Loja</a></li>
+<li><a href="index.html#contato">Contato</a></li>
+<a href="index.html#inicio" class="voltar-loja">← Início</a>
+
+</ul>
+</nav>
+</header>
+
+<section id="carrinho">
+<h2>🛒 Seu Carrinho</h2>
+<div id="carrinho-itens"></div>
+<p id="carrinho-total">Total: R$ 0,00</p>
+<button id="btn-checkout">Finalizar Compra</button>
+<a href="index.html#loja" class="voltar-loja">← Continuar comprando</a>
+</section>
+
+<script src="js/cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Seleciona todos os links que vão para index.html com hash
+  document.querySelectorAll('a[href^="index.html#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const href = this.getAttribute('href');
+      const parts = href.split('#');
+      const sectionId = parts[1];
+
+      // Redireciona para index.html com hash
+      window.location.href = `index.html#${sectionId}`;
+    });
+  });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Seleciona todos os links para index.html com hash
+  document.querySelectorAll('a[href^="index.html#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const href = this.getAttribute('href');
+      const parts = href.split('#');
+      const sectionId = parts[1];
+
+      // Redireciona para index.html com hash
+      window.location.assign(`index.html#${sectionId}`);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
